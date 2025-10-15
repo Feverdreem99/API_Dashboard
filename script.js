@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:3000/api';
+const API_BASE = 'https://api-project-2025.onrender.com/api';
 
 // Estado global
 let currentState = {
