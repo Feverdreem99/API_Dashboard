@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard CRUD - Maze Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Maze Game Dashboard</h1>
+            <p>Administra usuarios, niveles y sesiones del juego</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="users">👥 Usuarios</button>
+            <button class="tab-btn" data-tab="levels">🎯 Niveles</button>
+            <button class="tab-btn" data-tab="sessions">📊 Sesiones</button>
+        </div>
+
+        <!-- Panel de Usuarios -->
+        <div id="users" class="tab-content active">
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="openUserModal()">➕ Nuevo Usuario</button>
+                <input type="text" id="searchUsers" placeholder="🔍 Buscar usuario..." onkeyup="searchUsers()">
+            </div>
+            <div class="table-container">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllUsers"></th>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Score Global</th>
+                            <th>Estado</th>
+                            <th>Fecha Creación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Datos cargados dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button class="btn" onclick="changePage('users', -1)">⬅️ Anterior</button>
+                <span id="usersPageInfo">Página 1</span>
+                <button class="btn" onclick="changePage('users', 1)">Siguiente ➡️</button>
+            </div>
+        </div>
+
+        <!-- Panel de Niveles -->
+        <div id="levels" class="tab-content">
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="openLevelModal()">➕ Nuevo Nivel</button>
+            </div>
+            <div class="table-container">
+                <table id="levelsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Límite Tiempo</th>
+                            <th>Score Base</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="levelsTableBody">
+                        <!-- Datos cargados dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Panel de Sesiones -->
+        <div id="sessions" class="tab-content">
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="openSessionModal()">➕ Nueva Sesión</button>
+            </div>
+            <div class="table-container">
+                <table id="sessionsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Nivel</th>
+                            <th>Score</th>
+                            <th>Completado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessionsTableBody">
+                        <!-- Datos cargados dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUserModal()">&times;</span>
+            <h3 id="userModalTitle">Nuevo Usuario</h3>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="password">
+                </div>
+                <div class="form-group">
+                    <label>Score Global:</label>
+                    <input type="number" id="globalScore">
+                </div>
+                <div class="form-group">
+                    <label>Activo:</label>
+                    <input type="checkbox" id="userActive" checked>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeUserModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Niveles -->
+    <div id="levelModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLevelModal()">&times;</span>
+            <h3 id="levelModalTitle">Nuevo Nivel</h3>
+            <form id="levelForm">
+                <input type="hidden" id="levelId">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="levelName" required>
+                </div>
+                <div class="form-group">
+                    <label>Límite de Tiempo (seg):</label>
+                    <input type="number" id="timeLimit" required>
+                </div>
+                <div class="form-group">
+                    <label>Score Base:</label>
+                    <input type="number" id="baseScore" required>
+                </div>
+                <div class="form-group">
+                    <label>Activo:</label>
+                    <input type="checkbox" id="levelActive" checked>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeLevelModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Sesiones -->
+    <div id="sessionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSessionModal()">&times;</span>
+            <h3 id="sessionModalTitle">Nueva Sesión</h3>
+            <form id="sessionForm">
+                <input type="hidden" id="sessionId">
+                <div class="form-group">
+                    <label>Usuario:</label>
+                    <select id="sessionUserId" required>
+                        <option value="">Seleccionar usuario</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nivel:</label>
+                    <select id="sessionLevelId" required>
+                        <option value="">Seleccionar nivel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Score:</label>
+                    <input type="number" id="sessionScore" required>
+                </div>
+                <div class="form-group">
+                    <label>Completado:</label>
+                    <input type="checkbox" id="sessionCompleted">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeSessionModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
